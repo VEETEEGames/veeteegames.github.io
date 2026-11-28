@@ -1,217 +1,85 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Privacy Policies - VEETEE Games</title>
-
-    <link rel="stylesheet" href="styles.css">
-
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Privacy policies · VEETEE Games</title>
+    <meta name="description" content="Privacy policies for every VEETEE Games title.">
+    <link rel="canonical" href="https://www.veeteegames.com/privacy.html">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="VEETEE Games">
+    <meta property="og:title" content="Privacy policies · VEETEE Games">
+    <meta property="og:description" content="Privacy policies for every VEETEE Games title.">
+    <meta property="og:image" content="https://www.veeteegames.com/images/vtg.jpg">
+    <meta name="twitter:card" content="summary">
+    <meta name="theme-color" content="#0b0f1a">
+    <link rel="icon" href="images/vtg.jpg">
+    <link rel="apple-touch-icon" href="images/vtg.jpg">
+    <script>try{var t=localStorage.getItem("vt-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-    <link
-        href="https://fonts.googleapis.com/css2?family=Oxanium:wght@400;600;700;800&family=Space+Mono:wght@400;700&display=swap"
-        rel="stylesheet">
-
-    <style>
-        .privacy-header {
-            padding: 12rem 0 6rem;
-            text-align: center;
-            background: linear-gradient(180deg, var(--dark) 0%, var(--dark-lighter) 100%);
-        }
-
-        .privacy-header h1 {
-            font-family: 'Oxanium', sans-serif;
-            font-size: clamp(3rem, 7vw, 5rem);
-            font-weight: 800;
-            background: var(--gradient-1);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            margin-bottom: 1rem;
-        }
-
-        .privacy-header p {
-            font-size: 1.2rem;
-            color: var(--text-dim);
-        }
-
-        .privacy-section {
-            padding: 4rem 0 6rem;
-        }
-
-        .privacy-container {
-            max-width: 900px;
-            margin: 0 auto;
-        }
-
-        .privacy-grid {
-            display: grid;
-            gap: 1.5rem;
-        }
-
-        .privacy-btn {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-
-            padding: 1.6rem 2rem;
-
-            background: var(--dark-card);
-            border: 1px solid rgba(0, 255, 136, 0.15);
-            border-radius: 12px;
-
-            color: var(--text);
-            text-decoration: none;
-
-            font-family: 'Oxanium', sans-serif;
-            font-size: 1.1rem;
-            font-weight: 700;
-            letter-spacing: 0.05em;
-
-            transition: all 0.3s ease;
-        }
-
-        .privacy-btn:hover {
-            transform: translateY(-3px);
-            border-color: var(--primary);
-            background: rgba(0, 255, 136, 0.08);
-            box-shadow: 0 10px 30px rgba(0, 255, 136, 0.15);
-        }
-    </style>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap">
+    <link rel="stylesheet" href="styles.css">
+    <script src="games-data.js" defer></script>
+    <script src="script.js" defer></script>
 </head>
+<body data-nav="privacy" id="top">
+    <a class="skip" href="#main">Skip to content</a>
+    <header data-site-header></header>
 
-<body>
-
-    <nav class="navbar">
-        <div class="nav-container">
-
-            <a href="index.html" class="logo">
-                <span class="logo-vee">VEE</span><span class="logo-tee">TEE</span>
-                <span class="logo-subtitle">GAMES</span>
-            </a>
-
-            <ul class="nav-menu" id="navMenu">
-                <li><a href="index.html" class="nav-link">Home</a></li>
-                <li><a href="games.html" class="nav-link">Games</a></li>
-                <li><a href="news.html" class="nav-link">News</a></li>
-                <li><a href="press.html" class="nav-link">Press Kit</a></li>
-                <li><a href="privacy.html" class="nav-link active">Privacy</a></li>
-                <li><a href="support.html" class="nav-link">Support</a></li>
-            </ul>
-
-            <div class="hamburger" id="hamburger">
-                <span></span>
-                <span></span>
-                <span></span>
+    <main id="main">
+        <section class="block block--paper2 page-hero on-paper">
+            <div class="wrap">
+                <span class="pill">&#9656; Legal, but make it readable</span>
+                <h1 class="h-mega">Privacy policies</h1>
+                <p class="lead muted">Each game has its own privacy policy. Pick a game to read how it handles your data.</p>
             </div>
+        </section>
 
-        </div>
-    </nav>
-
-    <section class="privacy-header">
-        <div class="container">
-            <h1>Privacy Policies</h1>
-            <p>Select a game below to view its privacy policy</p>
-        </div>
-    </section>
-
-    <section class="privacy-section">
-        <div class="container">
-
-            <div class="privacy-container">
-
-                <div class="privacy-grid">
-
-                    <a href="privacy/projectjazzgame.html" class="privacy-btn">
-                        🎮 Project Jazz Game
-                    </a>
-
-                    <a href="privacy/blobdash.html" class="privacy-btn">
-                        🟣 Blob Dash
-                    </a>
-
-                    <a href="privacy/sneakerball.html" class="privacy-btn">
-                        ⚽ Sneaker Ball
-                    </a>
-
-                    <a href="privacy/quadball.html" class="privacy-btn">
-                        🏐 Quad Ball
-                    </a>
-
-                    <a href="privacy/logicjam.html" class="privacy-btn">
-                        🧠 Logic Jam
-                    </a>
-
-                </div>
-
+        <section class="block block--paper on-paper">
+            <div class="wrap" style="max-width:900px">
+                <ul class="policy-list">
+                    <li>
+                        <a class="sticker policy-link" href="privacy/projectjazzgame.html">
+                            <span class="thumb"><img src="images/games/projectjazzgame.png" alt="" style="object-position:50% 20%"></span>
+                            <div><h3>Project Jazzgame</h3><p class="label">Effective August 18, 2025</p></div>
+                            <span class="arrow-link">Read <span>&rarr;</span></span>
+                        </a>
+                    </li>
+                    <li>
+                        <a class="sticker policy-link" href="privacy/blobdash.html">
+                            <span class="thumb"><img src="images/games/blobdashicon.jpg" alt=""></span>
+                            <div><h3>Blob Dash</h3><p class="label">Effective September 2, 2022</p></div>
+                            <span class="arrow-link">Read <span>&rarr;</span></span>
+                        </a>
+                    </li>
+                    <li>
+                        <a class="sticker policy-link" href="privacy/quadball.html">
+                            <span class="thumb"><img src="images/games/quadball.jpg" alt="" style="object-position:40% 50%"></span>
+                            <div><h3>Quad Ball</h3><p class="label">Effective December 22, 2023</p></div>
+                            <span class="arrow-link">Read <span>&rarr;</span></span>
+                        </a>
+                    </li>
+                    <li>
+                        <a class="sticker policy-link" href="privacy/logicjam.html" style="--c:#7b5cff">
+                            <span class="thumb" style="color:#fffdf8">LJ</span>
+                            <div><h3>Logic Jam</h3><p class="label">Effective January 5, 2025</p></div>
+                            <span class="arrow-link">Read <span>&rarr;</span></span>
+                        </a>
+                    </li>
+                    <li>
+                        <a class="sticker policy-link" href="privacy/sneakerball.html" style="--c:#ff6a2b">
+                            <span class="thumb">SB</span>
+                            <div><h3>Sneaker Ball</h3><p class="label">Effective January 5, 2025</p></div>
+                            <span class="arrow-link">Read <span>&rarr;</span></span>
+                        </a>
+                    </li>
+                </ul>
+                <p class="muted" style="margin-top:32px">Questions about your data? Email <a href="mailto:support@veeteegames.com" style="color:var(--blue-text)">support@veeteegames.com</a>.</p>
             </div>
+        </section>
+    </main>
 
-        </div>
-    </section>
-
-    <footer class="footer">
-        <div class="container">
-
-            <div class="footer-content">
-
-                <div class="footer-brand">
-                    <div class="footer-logo">
-                        <span class="logo-vee">VEE</span><span class="logo-tee">TEE</span>
-                        <span class="logo-subtitle">GAMES</span>
-                    </div>
-
-                    <p>Crafting unforgettable gaming experiences</p>
-                </div>
-
-                <div class="footer-links">
-
-                    <div class="footer-column">
-                        <h4>Navigate</h4>
-
-                        <ul>
-                            <li><a href="index.html">Home</a></li>
-                            <li><a href="games.html">Games</a></li>
-                            <li><a href="news.html">News</a></li>
-                            <li><a href="press.html">Press Kit</a></li>
-                        </ul>
-                    </div>
-
-                    <div class="footer-column">
-                        <h4>Legal</h4>
-
-                        <ul>
-                            <li><a href="privacy.html">Privacy Policy</a></li>
-                            <li><a href="privacy.html">Terms of Service</a></li>
-                            <li><a href="press.html">Contact</a></li>
-                        </ul>
-                    </div>
-
-                    <div class="footer-column">
-                        <h4>Connect</h4>
-
-                        <ul>
-                            <li><a href="https://www.youtube.com/@VEETEEGames" target="_blank">YouTube</a></li>
-                            <li><a href="https://x.com/VEETEEGames" target="_blank">Twitter</a></li>
-                            <li><a href="https://discord.gg/vRTEazs3x5" target="_blank">Discord</a></li>
-                        </ul>
-                    </div>
-
-                </div>
-
-            </div>
-
-            <div class="footer-bottom">
-                <p>&copy; 2026 VEETEE Games. All rights reserved.</p>
-            </div>
-
-        </div>
-    </footer>
-
-    <script src="script.js"></script>
-
+    <div data-site-footer></div>
 </body>
-
 </html>

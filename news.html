@@ -1,477 +1,70 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<style>
-    /* Prevent layout shift before CSS loads */
-    .game-detail-image,
-    .news-thumbnail {
-        min-height: 200px;
-        background-size: cover !important;
-        background-position: center !important;
-        background-repeat: no-repeat !important;
-    }
-</style>
-<link rel="stylesheet" href="styles.css">
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>News - VEETEE Games</title>
-    <link rel="stylesheet" href="styles.css">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>News &amp; devlogs · VEETEE Games</title>
+    <meta name="description" content="Announcements, trailers and devlogs from VEETEE Games.">
+    <link rel="canonical" href="https://www.veeteegames.com/news.html">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="VEETEE Games">
+    <meta property="og:title" content="News &amp; devlogs · VEETEE Games">
+    <meta property="og:description" content="Announcements, trailers and devlogs from VEETEE Games.">
+    <meta property="og:image" content="https://www.veeteegames.com/images/news/pjgtrailer.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@VEETEEGames">
+    <meta name="theme-color" content="#0b0f1a">
+    <link rel="icon" href="images/vtg.jpg">
+    <link rel="apple-touch-icon" href="images/vtg.jpg">
+    <script>try{var t=localStorage.getItem("vt-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Oxanium:wght@400;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-    <style>
-        .news-header {
-            padding: 12rem 0 6rem;
-            text-align: center;
-            background: linear-gradient(180deg, var(--dark) 0%, var(--dark-lighter) 100%);
-        }
-
-        .news-header h1 {
-            font-family: 'Oxanium', sans-serif;
-            font-size: clamp(3rem, 7vw, 5rem);
-            font-weight: 800;
-            background: var(--gradient-1);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            margin-bottom: 1rem;
-        }
-
-        .news-header p {
-            font-size: 1.2rem;
-            color: var(--text-dim);
-        }
-
-        .news-section {
-            padding: 4rem 0;
-        }
-
-        .news-grid {
-            display: grid;
-            gap: 3rem;
-        }
-
-        .news-article {
-            background: var(--dark-card);
-            border: 1px solid rgba(0, 255, 136, 0.1);
-            border-radius: 12px;
-            overflow: hidden;
-            transition: all 0.4s ease;
-        }
-
-        .news-article:hover {
-            border-color: var(--primary);
-            box-shadow: 0 10px 40px rgba(0, 255, 136, 0.15);
-            transform: translateY(-5px);
-        }
-
-        .news-content {
-            display: grid;
-            grid-template-columns: 300px 1fr;
-            gap: 2rem;
-        }
-
-        .news-thumbnail {
-            aspect-ratio: 16/9;
-            background: linear-gradient(135deg, var(--dark-lighter), var(--dark-card));
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: var(--text-dim);
-            font-family: 'Oxanium', sans-serif;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .news-thumbnail::after {
-            content: '▶';
-            position: absolute;
-            font-size: 3rem;
-            color: var(--primary);
-            opacity: 0;
-            transition: opacity 0.3s ease;
-        }
-
-        .news-article:hover .news-thumbnail::after {
-            opacity: 1;
-        }
-
-        .news-info {
-            padding: 2rem 2rem 2rem 0;
-        }
-
-        .news-meta {
-            display: flex;
-            gap: 1.5rem;
-            margin-bottom: 1rem;
-            flex-wrap: wrap;
-        }
-
-        .news-date {
-            color: var(--primary);
-            font-size: 0.9rem;
-            font-weight: 700;
-        }
-
-        .news-category {
-            background: rgba(0, 255, 136, 0.1);
-            color: var(--primary);
-            padding: 0.3rem 0.8rem;
-            border-radius: 4px;
-            font-size: 0.85rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-        }
-
-        .news-title {
-            font-family: 'Oxanium', sans-serif;
-            font-size: 1.8rem;
-            font-weight: 800;
-            color: var(--text);
-            margin-bottom: 1rem;
-            line-height: 1.3;
-        }
-
-        .news-excerpt {
-            color: var(--text-dim);
-            line-height: 1.7;
-            margin-bottom: 1.5rem;
-        }
-
-        .news-link {
-            color: var(--primary);
-            text-decoration: none;
-            font-family: 'Oxanium', sans-serif;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.1em;
-            font-size: 0.95rem;
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
-            transition: gap 0.3s ease;
-        }
-
-        .news-link:hover {
-            gap: 1rem;
-        }
-
-        .featured-article {
-            background: linear-gradient(135deg, rgba(0, 255, 136, 0.05), rgba(0, 212, 255, 0.05));
-            border-color: var(--primary);
-        }
-
-        .featured-badge {
-            background: var(--primary);
-            color: var(--dark);
-            padding: 0.5rem 1rem;
-            font-family: 'Oxanium', sans-serif;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.1em;
-            font-size: 0.85rem;
-            display: inline-block;
-            margin-bottom: 1rem;
-        }
-
-        .devlog-embed {
-            margin-top: 3rem;
-            padding: 2rem;
-            background: var(--dark-card);
-            border: 1px solid rgba(0, 255, 136, 0.1);
-            border-radius: 12px;
-        }
-
-        .devlog-embed h3 {
-            font-family: 'Oxanium', sans-serif;
-            font-size: 1.5rem;
-            color: var(--primary);
-            margin-bottom: 1.5rem;
-        }
-
-        .video-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 2rem;
-        }
-
-        .video-item {
-            background: var(--dark-lighter);
-            border-radius: 8px;
-            overflow: hidden;
-            transition: transform 0.3s ease;
-        }
-
-        .video-item:hover {
-            transform: translateY(-5px);
-        }
-
-        .video-placeholder {
-            aspect-ratio: 16/9;
-            background: linear-gradient(135deg, var(--dark), var(--dark-lighter));
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: var(--text-dim);
-            font-size: 3rem;
-            position: relative;
-            cursor: pointer;
-        }
-
-        .video-placeholder::after {
-            content: '▶';
-            color: var(--primary);
-        }
-
-        .video-title {
-            padding: 1rem;
-            color: var(--text);
-            font-size: 0.95rem;
-            font-weight: 600;
-        }
-
-        @media (max-width: 968px) {
-            .news-content {
-                grid-template-columns: 1fr;
-            }
-
-            .news-info {
-                padding: 2rem;
-            }
-
-            .video-grid {
-                grid-template-columns: 1fr;
-            }
-        }
-    </style>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap">
+    <link rel="stylesheet" href="styles.css">
+    <script src="games-data.js" defer></script>
+    <script src="news-data.js" defer></script>
+    <script src="script.js" defer></script>
 </head>
-<body>
-    <nav class="navbar">
-        <div class="nav-container">
-            <a href="index.html" class="logo">
-                <span class="logo-vee">VEE</span><span class="logo-tee">TEE</span>
-                <span class="logo-subtitle">GAMES</span>
-            </a>
-            <ul class="nav-menu" id="navMenu">
-                <li><a href="index.html" class="nav-link">Home</a></li>
-                <li><a href="games.html" class="nav-link">Games</a></li>
-                <li><a href="news.html" class="nav-link active">News</a></li>
-                <li><a href="press.html" class="nav-link">Press Kit</a></li>
-                <li><a href="privacy.html" class="nav-link">Privacy</a></li>
-                <li><a href="support.html" class="nav-link">Support</a></li>
-            </ul>
-            <div class="hamburger" id="hamburger">
-                <span></span>
-                <span></span>
-                <span></span>
+<body data-nav="news" id="top">
+    <a class="skip" href="#main">Skip to content</a>
+    <header data-site-header></header>
+
+    <main id="main">
+        <section class="block block--ink dots page-hero">
+            <div class="wrap">
+                <span class="pill">&#9656; Patch notes for humans</span>
+                <h1 class="h-mega rgb">News &amp; devlogs</h1>
+                <p class="lead muted">Announcements, trailers and behind-the-scenes devlogs, straight from the studio.</p>
             </div>
-        </div>
-    </nav>
+        </section>
 
-    <section class="news-header">
-        <div class="container">
-            <h1>Latest News</h1>
-            <p>Stay up to date with our latest developments, announcements, and devlogs</p>
-        </div>
-    </section>
-
-    <section class="news-section">
-        <div class="container">
-            <div class="news-grid" id="newsGrid"></div>>
-
-            <!-- Devlog Video Section -->
-            <div class="devlog-embed" data-animate>
-                <h3>Latest Devlogs on YouTube</h3>
-                <div class="video-grid" id="videoGrid"></div>
-            </div>
-
-        </div>
-    </section>
-
-    <footer class="footer">
-        <div class="container">
-            <div class="footer-content">
-                <div class="footer-brand">
-                    <div class="footer-logo">
-                        <span class="logo-vee">VEE</span><span class="logo-tee">TEE</span>
-                        <span class="logo-subtitle">GAMES</span>
-                    </div>
-                    <p>Crafting unforgettable gaming experiences</p>
-                </div>
-                <div class="footer-links">
-                    <div class="footer-column">
-                        <h4>Navigate</h4>
-                        <ul>
-                            <li><a href="index.html">Home</a></li>
-                            <li><a href="games.html">Games</a></li>
-                            <li><a href="news.html">News</a></li>
-                            <li><a href="press.html">Press Kit</a></li>
-                        </ul>
-                    </div>
-                    <div class="footer-column">
-                        <h4>Legal</h4>
-                        <ul>
-                            <li><a href="privacy.html">Privacy Policy</a></li>
-                            <li><a href="privacy.html#terms">Terms of Service</a></li>
-                            <li><a href="press.html">Contact</a></li>
-                        </ul>
-                    </div>
-                    <div class="footer-column">
-                        <h4>Connect</h4>
-                        <ul>
-                            <li><a href="https://www.youtube.com/@VEETEEGames" target="_blank">YouTube</a></li>
-                            <li><a href="https://x.com/VEETEEGames" target="_blank">Twitter</a></li>
-                            <li><a href="https://discord.gg/vRTEazs3x5" target="_blank">Discord</a></li>
-                        </ul>
+        <section class="block block--paper on-paper">
+            <div class="wrap">
+                <div class="section-head" data-reveal>
+                    <div>
+                        <span class="label muted">Announcements</span>
+                        <h2 class="h-lg" style="margin-top:12px">Latest news</h2>
                     </div>
                 </div>
+                <div class="news-grid" data-news="all"></div>
             </div>
-            <div class="footer-bottom">
-                <p>&copy; 2024 VEETEE Games. All rights reserved.</p>
-            </div>
-        </div>
-    </footer>
+        </section>
 
-    <script src="script.js"></script>
-    <script src="news-data.js"></script>
-
-    <script>
-       function renderNews()
-        {
-            const grid = document.getElementById("newsGrid");
-
-            const sorted = NEWS_DATA.sort((a, b) => new Date(b.date) - new Date(a.date));
-
-            sorted.forEach(post =>
-            {
-                const article = document.createElement("article");
-                article.className = "news-article";
-
-                if (post.featured)
-                {
-                    article.classList.add("featured-article");
-                }
-
-                // make whole card clickable
-                article.style.cursor = "pointer";
-                article.addEventListener("click", () =>
-                {
-                    window.open(post.link, "_blank");
-                });
-
-                article.innerHTML = `
-        <div class="news-content">
-
-            <div class="news-thumbnail"
-                style="background-image:url('${post.image}')">
-            </div>
-
-            <div class="news-info">
-
-                ${post.featured ? `<span class="featured-badge">⭐ Featured</span>` : ""}
-
-                <div class="news-meta">
-                    <span class="news-date">${post.date}</span>
-                    <span class="news-category">${post.category}</span>
-                </div>
-
-                <h2 class="news-title">${post.title}</h2>
-
-                <p class="news-excerpt">${post.excerpt}</p>
-
-                <a href="${post.link}" target="_blank" class="news-link" onclick="event.stopPropagation()">
-                Read More →
-                </a>
-
-            </div>
-
-        </div>
-        `;
-
-                grid.appendChild(article);
-            });
-        }
-
-        renderNews();
-    </script>
-
-    <script>
-
-       const CHANNEL_ID = "UCo5HGBR8fH5bIFdO4t87mSQ";
-
-       async function loadYouTube()
-        {
-            const grid = document.getElementById("videoGrid");
-
-            const CHANNEL_ID = "UCo5HGBR8fH5bIFdO4t87mSQ";
-
-            const rss = `https://www.youtube.com/feeds/videos.xml?channel_id=${CHANNEL_ID}`;
-            const api = `https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(rss)}`;
-
-            try
-            {
-                const res = await fetch(api);
-                const data = await res.json();
-
-                grid.innerHTML = "";
-
-                // Step 1: filter videos
-                let filtered = data.items.filter(video =>
-                {
-                    const t = video.title.toLowerCase();
-
-                    // remove obvious shorts tags
-                    if (t.includes("#shorts") || t.includes("shorts")) return false;
-
-                    // duration filter (MOST IMPORTANT FIX)
-                    if (video.duration && video.duration <= 240) return false;
-
-                    return true;
-                });
-
-                // Step 2: fallback if no devlogs found
-                if (filtered.length === 0)
-                {
-                    filtered = data.items.filter(video =>
-                    {
-                        const t = video.title.toLowerCase();
-
-                        // still remove shorts in fallback
-                        return !(t.includes("#shorts") || t.includes("shorts"));
-                    });
-                }
-
-                // Step 3: render top 3
-                filtered.slice(0, 3).forEach(video =>
-                {
-                    const el = document.createElement("div");
-                    el.className = "video-item";
-
-                    el.innerHTML = `
-                <a href="${video.link}" target="_blank">
-                    <div class="video-placeholder"
-                         style="
-                            background-image:url('${video.thumbnail}');
-                            background-size:cover;
-                            background-position:center;
-                         ">
+        <section class="block block--paper2 on-paper">
+            <div class="wrap">
+                <div class="section-head" data-reveal>
+                    <div>
+                        <span class="label muted">From YouTube</span>
+                        <h2 class="h-lg" style="margin-top:12px">Latest videos</h2>
+                        <p>Devlogs, challenges and clips from our channel.</p>
                     </div>
-                    <div class="video-title">${video.title}</div>
-                </a>
-            `;
+                    <a class="btn btn--ink" href="https://www.youtube.com/@VEETEEGames" target="_blank" rel="noopener"><span data-icon="youtube"></span>Subscribe</a>
+                </div>
+                <div class="news-grid" data-devlogs="6"></div>
+            </div>
+        </section>
+    </main>
 
-                    grid.appendChild(el);
-                });
-
-            } catch (err)
-            {
-                console.error("Failed to load YouTube videos:", err);
-                grid.innerHTML = "<p style='color: var(--text-dim)'>Failed to load videos.</p>";
-            }
-        }
-
-        loadYouTube();
-    </script>
+    <div data-site-footer></div>
 </body>
 </html>

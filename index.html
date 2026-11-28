@@ -1,164 +1,183 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<style>
-    /* Prevent layout shift before CSS loads */
-    .game-detail-image,
-    .news-thumbnail {
-        min-height: 200px;
-        background-size: cover !important;
-        background-position: center !important;
-        background-repeat: no-repeat !important;
-    }
-</style>
-<link rel="stylesheet" href="styles.css">
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>VEETEE Games - Indie Game Studio</title>
-    <link rel="stylesheet" href="styles.css">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>VEETEE Games · Indie game studio</title>
+    <meta name="description" content="VEETEE Games is an indie studio making Project Jazzgame, Blob Dash, Quad Ball and more. Wishlist Project Jazzgame on Steam.">
+    <link rel="canonical" href="https://www.veeteegames.com/">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="VEETEE Games">
+    <meta property="og:title" content="VEETEE Games · Indie game studio">
+    <meta property="og:description" content="Run. Flip. Fight. Ragdoll. Wishlist Project Jazzgame on Steam.">
+    <meta property="og:image" content="https://www.veeteegames.com/images/news/pjgtrailer.jpg">
+    <meta property="og:url" content="https://www.veeteegames.com/">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@VEETEEGames">
+    <meta name="theme-color" content="#0b0f1a">
+    <link rel="icon" href="images/vtg.jpg">
+    <link rel="apple-touch-icon" href="images/vtg.jpg">
+    <script>try{var t=localStorage.getItem("vt-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Oxanium:wght@400;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap">
+    <link rel="stylesheet" href="styles.css">
+    <script src="games-data.js" defer></script>
+    <script src="news-data.js" defer></script>
+    <script src="script.js" defer></script>
 </head>
-<body>
-    <nav class="navbar">
-        <div class="nav-container">
-            <a href="index.html" class="logo">
-                <span class="logo-vee">VEE</span><span class="logo-tee">TEE</span>
-                <span class="logo-subtitle">GAMES</span>
-            </a>
-            <ul class="nav-menu" id="navMenu">
-                <li><a href="index.html" class="nav-link active">Home</a></li>
-                <li><a href="games.html" class="nav-link">Games</a></li>
-                <li><a href="news.html" class="nav-link">News</a></li>
-                <li><a href="press.html" class="nav-link">Press Kit</a></li>
-                <li><a href="privacy.html" class="nav-link">Privacy</a></li>
-                <li><a href="support.html" class="nav-link">Support</a></li>
-            </ul>
-            <div class="hamburger" id="hamburger">
-                <span></span>
-                <span></span>
-                <span></span>
-            </div>
-        </div>
-    </nav>
+<body data-nav="home" id="top">
+    <a class="skip" href="#main">Skip to content</a>
+    <header data-site-header></header>
 
-    <section class="hero">
-        <div class="hero-bg"></div>
-        <div class="hero-content">
-            <h1 class="hero-title">
-                <span class="title-line">CRAFTING</span>
-                <span class="title-line">UNFORGETTABLE</span>
-                <span class="title-line highlight">EXPERIENCES</span>
-            </h1>
-            <p class="hero-subtitle">Independent game studio pushing the boundaries of interactive entertainment</p>
-            <div class="hero-cta">
-                <a href="games.html" class="btn btn-primary">Explore Our Games</a>
-                <a href="#about" class="btn btn-secondary">Learn More</a>
-            </div>
-        </div>
-        <div class="scroll-indicator">
-            <span>Scroll</span>
-            <div class="scroll-line"></div>
-        </div>
-    </section>
+    <main id="main">
 
-    <section id="about" class="about">
-        <div class="container">
-            <div class="about-content">
-                <div class="about-text" data-animate>
-                    <h2 class="section-title">About VEETEE Games</h2>
-                    <p>We're an independent game studio dedicated to creating immersive, innovative gaming experiences that leave a lasting impact. Our passion drives us to explore new ideas and push creative boundaries.</p>
-                    <p>From concept to launch, we pour our hearts into every project, ensuring that each game reflects our commitment to quality, originality, and player satisfaction.</p>
-                    <div class="about-stats">
-                        <div class="stat">
-                            <div class="stat-number">10+</div>
-                            <div class="stat-label">Projects</div>
+        <!-- HERO: Project Jazzgame -->
+        <section class="block block--blue dots hero on-color">
+            <div class="wrap">
+                <div class="hero-grid">
+                    <div class="hero-copy">
+                        <span class="pill">&#9656; Now in development &middot; PC &amp; Mobile</span>
+                        <h1 class="hero-title h-mega slam">
+                            <span class="line">Run. Flip.</span>
+                            <span class="line">Fight.</span>
+                            <span class="line hl">Ragdoll.</span>
+                        </h1>
+                        <p class="hero-sub">Project Jazzgame is open-world parkour meets free-flow combat, in a world you can run, climb and fight through. Coming to PC and mobile.</p>
+                        <div class="hero-ctas">
+                            <a class="btn btn--amber" href="https://store.steampowered.com/app/3965270/Project_Jazzgame/" target="_blank" rel="noopener"><span data-icon="steam"></span>Wishlist on Steam</a>
+                            <a class="btn btn--white" href="https://youtu.be/fk-5LRoLAfk" target="_blank" rel="noopener" data-trailer="fk-5LRoLAfk" data-title="Project Jazzgame reveal trailer"><span data-icon="video"></span>Watch the trailer</a>
                         </div>
-                        <div class="stat">
-                            <div class="stat-number">500K+</div>
-                            <div class="stat-label">Players</div>
+                        <p class="hero-alt">On mobile? <a href="https://play.google.com/store/apps/details?id=com.VEETEEGames.JazzGame" target="_blank" rel="noopener">Find it on Google Play</a> &middot; <a href="games/project-jazzgame.html">Game page</a></p>
+                    </div>
+
+                    <div class="hero-art">
+                        <div class="frame">
+                            <img src="images/games/projectjazzgame.png" alt="Project Jazzgame key art: the hero mid-jump in a black V hoodie, grey joggers and blue sneakers" width="600" height="900" fetchpriority="high">
                         </div>
-                        <div class="stat">
-                            <div class="stat-number">100%</div>
-                            <div class="stat-label">Passion</div>
-                        </div>
+                        <a class="float-sticker float-sticker--blob" href="games/blob-dash.html" aria-label="Blob Dash">
+                            <img src="images/games/blobdashicon.jpg" alt="" width="480" height="480">
+                        </a>
+                        <a class="burst" href="https://youtu.be/fk-5LRoLAfk" target="_blank" rel="noopener" data-trailer="fk-5LRoLAfk" data-title="Project Jazzgame reveal trailer" aria-label="Watch the new trailer">
+                            <svg viewBox="0 0 100 100" aria-hidden="true"><polygon points="50.0,2.0 58.7,12.0 70.8,6.8 74.3,19.5 87.5,20.1 85.1,33.1 96.8,39.3 89.0,50.0 96.8,60.7 85.1,66.9 87.5,79.9 74.3,80.5 70.8,93.2 58.7,88.0 50.0,98.0 41.3,88.0 29.2,93.2 25.7,80.5 12.5,79.9 14.9,66.9 3.2,60.7 11.0,50.0 3.2,39.3 14.9,33.1 12.5,20.1 25.7,19.5 29.2,6.8 41.3,12.0" fill="#ffb300" stroke="#0b0f1a" stroke-width="2.5" stroke-linejoin="round"/></svg>
+                            <span>New<br>trailer</span>
+                        </a>
                     </div>
                 </div>
-                <div class="about-visual" data-animate>
-                    <div class="visual-box" style="background-image: url('images/vtg.jpg');"></div>
-                </div>
-            </div>
-        </div>
-    </section>
 
-    <section class="cta-section">
-        <div class="container">
-            <div class="cta-content" data-animate>
-                <h2>Stay Updated</h2>
-                <p>Follow our journey and never miss a devlog, announcement, or game release</p>
-                <div class="social-links">
-                    <a href="https://www.youtube.com/@VEETEEGames" target="_blank" class="social-btn youtube">
-                        <span class="social-icon">▶</span>
-                        <span>YouTube</span>
-                    </a>
-                    <a href="https://x.com/VEETEEGames" target="_blank" class="social-btn twitter">
-                        <span class="social-icon">𝕏</span>
-                        <span>Twitter</span>
-                    </a>
-                    <a href="https://discord.gg/vRTEazs3x5" target="_blank" class="social-btn discord">
-                        <span class="social-icon">💬</span>
-                        <span>Discord</span>
-                    </a>
+                <div class="hero-foot">
+                    <span class="label">Follow the studio</span>
+                    <div data-socials></div>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <footer class="footer">
-        <div class="container">
-            <div class="footer-content">
-                <div class="footer-brand">
-                    <div class="footer-logo">
-                        <span class="logo-vee">VEE</span><span class="logo-tee">TEE</span>
-                        <span class="logo-subtitle">GAMES</span>
+        <!-- LINEUP -->
+        <section class="block block--paper on-paper">
+            <div class="wrap">
+                <div class="section-head" data-reveal>
+                    <div>
+                        <span class="label muted">The lineup</span>
+                        <h2 class="h-xl" style="margin-top:12px">Pick your game</h2>
+                        <p>From endless arcade chaos to open-world parkour. Every game we've made, in one place.</p>
                     </div>
-                    <p>Crafting unforgettable gaming experiences</p>
-                </div>
-                <div class="footer-links">
-                    <div class="footer-column">
-                        <h4>Navigate</h4>
-                        <ul>
-                            <li><a href="index.html">Home</a></li>
-                            <li><a href="games.html">Games</a></li>
-                            <li><a href="news.html">News</a></li>
-                            <li><a href="press.html">Press Kit</a></li>
-                        </ul>
-                    </div>
-                    <div class="footer-column">
-                        <h4>Legal</h4>
-                        <ul>
-                            <li><a href="privacy.html">Privacy Policy</a></li>
-                            <li><a href="privacy.html#terms">Terms of Service</a></li>
-                            <li><a href="press.html">Contact</a></li>
-                        </ul>
-                    </div>
-                    <div class="footer-column">
-                        <h4>Connect</h4>
-                        <ul>
-                            <li><a href="https://www.youtube.com/@VEETEEGames" target="_blank">YouTube</a></li>
-                            <li><a href="https://x.com/VEETEEGames" target="_blank">Twitter</a></li>
-                            <li><a href="https://discord.gg/vRTEazs3x5" target="_blank">Discord</a></li>
-                        </ul>
+                    <div class="rail-nav">
+                        <button class="rail-btn" type="button" data-rail-prev="lineup" aria-label="Previous games"><span data-icon="left"></span></button>
+                        <button class="rail-btn" type="button" data-rail-next="lineup" aria-label="More games"><span data-icon="right"></span></button>
+                        <a class="btn btn--ink" href="games.html">All games</a>
                     </div>
                 </div>
+                <div class="rail" id="lineup" data-games="rail"></div>
             </div>
-            <div class="footer-bottom">
-                <p>&copy; 2026 VEETEE Games. All rights reserved.</p>
-            </div>
-        </div>
-    </footer>
+        </section>
 
-    <script src="script.js"></script>
+        <!-- TRAILER -->
+        <section class="block block--ink">
+            <div class="wrap trailer-grid">
+                <div data-reveal>
+                    <div class="yt" data-yt="fk-5LRoLAfk" data-title="Project Jazzgame reveal trailer">
+                        <img src="images/news/pjgtrailer.jpg" alt="" loading="lazy">
+                        <button class="yt-play" type="button" aria-label="Play the Project Jazzgame reveal trailer"><i><span data-icon="video"></span></i></button>
+                        <span class="yt-cap">&#9654; Reveal trailer</span>
+                    </div>
+                </div>
+                <div data-reveal style="--d:.1s">
+                    <span class="label muted">Project Jazzgame</span>
+                    <h2 class="h-xl" style="margin:12px 0 22px">Parkour meets combat</h2>
+                    <ul class="feature-list">
+                        <li>Dynamic parkour</li>
+                        <li>Free-flow combat</li>
+                        <li>Satisfying ragdoll</li>
+                        <li>In-depth customization</li>
+                    </ul>
+                    <div class="store-row" style="margin-top:30px">
+                        <a class="btn btn--amber" href="https://store.steampowered.com/app/3965270/Project_Jazzgame/" target="_blank" rel="noopener"><span data-icon="steam"></span>Wishlist now</a>
+                        <a class="btn btn--white" href="games/project-jazzgame.html">Game page</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- STATS -->
+        <section class="block block--amber dots block--tight">
+            <div class="wrap">
+                <div class="stats">
+                    <div data-reveal><div class="stat-n">500K+</div><div class="label stat-l">Players</div></div>
+                    <div data-reveal style="--d:.08s"><div class="stat-n">10+</div><div class="label stat-l">Projects</div></div>
+                    <div data-reveal style="--d:.16s"><div class="stat-n">5</div><div class="label stat-l">Games in the lineup</div></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- NEWS -->
+        <section class="block block--paper2 on-paper">
+            <div class="wrap">
+                <div class="section-head" data-reveal>
+                    <div>
+                        <span class="label muted">News &amp; devlogs</span>
+                        <h2 class="h-xl" style="margin-top:12px">Straight from the studio</h2>
+                    </div>
+                    <a class="btn btn--ink" href="news.html">All news</a>
+                </div>
+                <div class="news-grid" data-news="1"></div>
+                <div class="news-grid" data-devlogs="3" style="margin-top:26px"></div>
+            </div>
+        </section>
+
+        <!-- CONTACT ROUTES -->
+        <section class="block block--paper on-paper">
+            <div class="wrap">
+                <div class="section-head" data-reveal>
+                    <div>
+                        <span class="label muted">Say hi</span>
+                        <h2 class="h-xl" style="margin-top:12px">Get in touch</h2>
+                    </div>
+                </div>
+                <div class="doors">
+                    <a class="sticker door" href="press.html" style="--i:#ffb300" data-reveal>
+                        <span class="door-icon"><span data-icon="press"></span></span>
+                        <h3>Press &amp; creators</h3>
+                        <p>Logos, key art, screenshots and fact sheets, ready to download.</p>
+                        <span class="arrow-link">Press kit <span>&rarr;</span></span>
+                    </a>
+                    <a class="sticker door" href="support.html" style="--i:#00c2e8;--d:.08s" data-reveal>
+                        <span class="door-icon"><span data-icon="help"></span></span>
+                        <h3>Player support</h3>
+                        <p>Found a bug, lost a purchase or stuck on something? Send us a message.</p>
+                        <span class="arrow-link">Get help <span>&rarr;</span></span>
+                    </a>
+                    <a class="sticker door" href="https://discord.gg/vRTEazs3x5" target="_blank" rel="noopener" style="--i:#8b7bff;--d:.16s" data-reveal>
+                        <span class="door-icon"><span data-icon="discord"></span></span>
+                        <h3>Join the Discord</h3>
+                        <p>Hang out with other players, share clips and talk to the team directly.</p>
+                        <span class="arrow-link">Open Discord <span>&rarr;</span></span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <div data-site-footer></div>
 </body>
 </html>

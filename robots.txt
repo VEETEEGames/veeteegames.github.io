@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /boutique-mockup/
+
+Sitemap: https://www.veeteegames.com/sitemap.xml
