@@ -51,6 +51,7 @@
         discord: svg('<path fill="currentColor" d="M19.6 5.3A17 17 0 0 0 15.4 4l-.5 1.1a15.6 15.6 0 0 0-5.8 0L8.6 4a17 17 0 0 0-4.2 1.3C1.7 9.3 1 13.2 1.3 17a17 17 0 0 0 5.2 2.6l1.1-1.8c-.6-.2-1.2-.5-1.7-.8l.4-.3a12.2 12.2 0 0 0 11.4 0l.4.3c-.5.3-1.1.6-1.7.8l1.1 1.8a17 17 0 0 0 5.2-2.6c.4-4.4-.7-8.3-3.1-11.7ZM8.7 14.7c-1 0-1.9-1-1.9-2.1s.8-2.1 1.9-2.1 1.9 1 1.9 2.1-.8 2.1-1.9 2.1Zm6.6 0c-1 0-1.9-1-1.9-2.1s.8-2.1 1.9-2.1 1.9 1 1.9 2.1-.8 2.1-1.9 2.1Z"/>'),
         steam: svg('<path fill="currentColor" d="M12 1A11 11 0 0 0 1 11.1l5.9 2.4a3.1 3.1 0 0 1 1.8-.6h.2l2.6-3.8v-.1a4.2 4.2 0 1 1 4.2 4.2h-.1l-3.7 2.7v.2a3.1 3.1 0 0 1-6.2.4l-4.2-1.7A11 11 0 1 0 12 1ZM8 18.4l-1.4-.6a2.3 2.3 0 1 0 1.3-3.1l1.4.6A1.7 1.7 0 1 1 8 18.4Zm10.6-8.7a2.8 2.8 0 1 0-2.8 2.8 2.8 2.8 0 0 0 2.8-2.8Zm-4.9 0a2.1 2.1 0 1 1 2.1 2.1 2.1 2.1 0 0 1-2.1-2.1Z"/>'),
         play: svg('<path fill="currentColor" d="M4.3 2.4 19.9 11a1.2 1.2 0 0 1 0 2L4.3 21.6A1.2 1.2 0 0 1 2.5 20.6V3.4a1.2 1.2 0 0 1 1.8-1Z"/><path fill="none" stroke="var(--btn-bg, #fff)" stroke-width="1.6" d="M2.8 3 13 13.2M2.8 21 13 10.8"/>'),
+        apple: svg('<path fill="currentColor" d="M16.4 12.7c0-2.6 2.1-3.8 2.2-3.9a4.8 4.8 0 0 0-3.7-2c-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.3-.9a4.9 4.9 0 0 0-4.2 2.6c-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8s2 .8 3.4.8c1.4 0 2.3-1.3 3.1-2.5a11 11 0 0 0 1.4-2.9s-2.8-1-2.8-4.1ZM13.9 5.1A4.4 4.4 0 0 0 15 1.9a4.6 4.6 0 0 0-3 1.6 4.3 4.3 0 0 0-1.1 3.1 3.8 3.8 0 0 0 3-1.5Z"/>'),
         video: svg('<path fill="currentColor" d="M8 5.1v13.8a1 1 0 0 0 1.5.8l10.9-6.9a1 1 0 0 0 0-1.6L9.5 4.3A1 1 0 0 0 8 5.1Z"/>'),
         sun: svg('<g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.2M12 19.8V22M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2 12h2.2M19.8 12H22M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></g>', 'class="i-sun"'),
         moon: svg('<path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M20.5 14.6A8.6 8.6 0 0 1 9.4 3.5a8.6 8.6 0 1 0 11.1 11.1Z"/>', 'class="i-moon"'),
@@ -64,7 +65,7 @@
         check: svg('<path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="m5 12.5 4.5 4.5L19 7.5"/>'),
         shield: svg('<path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" d="M12 2.8 4 6v5.6c0 4.8 3.3 8.4 8 9.6 4.7-1.2 8-4.8 8-9.6V6l-8-3.2Z"/>')
     };
-    const storeIcon = { steam: I.steam, play: I.play, trailer: I.video, web: I.right };
+    const storeIcon = { steam: I.steam, play: I.play, appstore: I.apple, trailer: I.video, web: I.right };
 
     /* ---------- theme ---------- */
 
@@ -112,7 +113,7 @@
         slot.innerHTML = `
         <div class="wrap nav">
             <a class="brand" href="${href("index.html")}" aria-label="VEETEE Games home">
-                <img src="${href("images/vtg.jpg")}" alt="" width="38" height="38">
+                <img src="${href("images/brand/mark.png")}" alt="" width="38" height="38">
                 <span class="brand-word">VEETEE<small>GAMES</small></span>
             </a>
             <nav aria-label="Main">
@@ -170,7 +171,6 @@
                     <div class="footer-brand">
                         <a class="pill continue" href="#top" data-continue>Continue? <b>9</b></a>
                         <div class="footer-word rgb">VEETEE<br>Games</div>
-                        <p>Indie games made to be played again. And again.</p>
                         ${steamLink ? `<a class="btn btn--amber" href="${steamLink.url}" target="_blank" rel="noopener">${I.steam}Wishlist ${esc(featured.title)}</a>` : ""}
                     </div>
                     <div>
@@ -262,6 +262,10 @@
 
         // filter chips on games.html
         const chips = $$("[data-filter]");
+        chips.forEach((chip) => {
+            const f = chip.dataset.filter;
+            if (f !== "all" && !GAMES.some((g) => status(g.status).cls === f)) chip.hidden = true;
+        });
         chips.forEach((chip) => chip.addEventListener("click", () => {
             chips.forEach((c) => c.setAttribute("aria-pressed", String(c === chip)));
             const f = chip.dataset.filter;
@@ -319,6 +323,7 @@
             ["Status", `<span class="tag tag--${st.cls}"><span class="dot"></span>${st.text}</span>`],
             ["Platforms", esc((g.platforms || []).join(", "))],
             ["Genre", esc(g.genre)],
+            g.players ? ["Players", esc(g.players)] : null,
             ["Studio", "VEETEE Games"],
             g.privacy ? ["Privacy", `<a href="${href(g.privacy)}">Privacy policy</a>`] : null,
             g.pressKit ? ["Press", `<a href="${href(g.pressKit.file)}" download>Press kit (${esc(g.pressKit.size)})</a>`] : null,
@@ -366,6 +371,16 @@
                 <div class="section-head" data-reveal><div><span class="label muted">Features</span><h2 class="h-lg" style="margin-top:12px">What's inside</h2></div></div>
                 <ul class="feat-grid" style="--c:${g.color}">
                     ${g.features.map((f, i) => `<li class="sticker" data-reveal style="--d:${(i * 0.05).toFixed(2)}s">${esc(f)}</li>`).join("")}
+                </ul>
+            </div>
+        </section>` : ""}
+
+        ${(g.screenshots || []).length ? `
+        <section class="block block--paper on-paper block--tight">
+            <div class="wrap">
+                <div class="section-head" data-reveal><div><span class="label muted">Screenshots</span><h2 class="h-lg" style="margin-top:12px">In the game</h2></div></div>
+                <ul class="shots" role="list">
+                    ${g.screenshots.map((s, i) => `<li data-reveal style="--d:${(i * 0.06).toFixed(2)}s"><a href="${href(s)}" target="_blank" rel="noopener"><img src="${href(s)}" alt="${esc(g.title)} screenshot ${i + 1}" loading="lazy"></a></li>`).join("")}
                 </ul>
             </div>
         </section>` : ""}

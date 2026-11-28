@@ -19,9 +19,12 @@
      art         "portrait" | "square" | "wide"  (shape of the image)
      focus       CSS object-position used when the image is cropped on cards
      color/on    the game's block color and the text color that sits on it
+     players     player count shown in the game's facts, e.g. "1M+" (optional)
      status      "Available Now" | "In Development" | "Coming Soon"
-     links       store buttons. type: steam | play | appstore | trailer | web
+     links       store buttons, first one is highlighted.
+                 type: steam | play | appstore | trailer | web
      trailer     YouTube video id (optional)
+     screenshots list of image paths shown in a gallery (optional)
      privacy     path to its privacy policy (optional)
      pressKit    { file, size } (optional)
    ========================================================================== */
@@ -43,6 +46,7 @@ const GAMES_DATA = [
         on: "#fffdf8",
         platforms: ["PC", "Mobile"],
         genre: "Open World Action Adventure",
+        players: "1M+",
         status: "In Development",
         features: [
             "Dynamic parkour",
@@ -52,7 +56,8 @@ const GAMES_DATA = [
         ],
         links: [
             { type: "steam", label: "Wishlist on Steam", url: "https://store.steampowered.com/app/3965270/Project_Jazzgame/" },
-            { type: "play", label: "Google Play", url: "https://play.google.com/store/apps/details?id=com.VEETEEGames.JazzGame" }
+            { type: "play", label: "Google Play", url: "https://play.google.com/store/apps/details?id=com.VEETEEGames.JazzGame" },
+            { type: "appstore", label: "App Store", url: "https://apps.apple.com/app/project-jazzgame/id6778920182" }
         ],
         trailer: "fk-5LRoLAfk",
         trailerThumb: "images/news/pjgtrailer.jpg",
@@ -120,24 +125,31 @@ const GAMES_DATA = [
         title: "Logic Jam",
         tagline: "Wire it up. Light it up.",
         description: [
-            "A 2D educational puzzle game about logic gates and circuits.",
-            "Learn how digital logic really works by solving it, one puzzle at a time."
+            "Master the art of logic gates. Drag and drop AND, OR, NOT, XOR and more into circuit slots to steer binary signals and match the target output.",
+            "A built-in codex explains every gate, so it works for complete beginners, students exploring computer science and puzzle fans looking for a real challenge."
         ],
-        // TODO: add cover art at images/games/logicjam.jpg and set image + art below
-        image: null,
+        image: "images/games/logicjam-icon.jpg",
         art: "square",
+        focus: "50% 45%",
         color: "#7b5cff",
         on: "#fffdf8",
         platforms: ["Mobile"],
         genre: "Puzzle · Educational",
         status: "Available Now",
         features: [
-            "Logic gate puzzles",
-            "Learn circuits by playing",
-            "Clean 2D puzzle design"
+            "100+ handcrafted puzzles",
+            "Built-in logic gate codex",
+            "Instant feedback",
+            "Progressive difficulty",
+            "Sleek 2D design"
+        ],
+        screenshots: [
+            "images/games/logicjam-1.jpg",
+            "images/games/logicjam-2.jpg",
+            "images/games/logicjam-3.jpg",
+            "images/games/logicjam-4.jpg"
         ],
         links: [
-            // TODO: confirm this store link (package id taken from the public Android listing)
             { type: "play", label: "Get it on Google Play", url: "https://play.google.com/store/apps/details?id=com.VEETEEGames.LogicJam" }
         ],
         privacy: "privacy/logicjam.html"
@@ -145,20 +157,34 @@ const GAMES_DATA = [
     {
         slug: "sneaker-ball",
         title: "Sneaker Ball",
-        tagline: "More on this one soon.",
+        tagline: "Stay out of sight. Strike first.",
         description: [
-            "Sneaker Ball is a mobile game from VEETEE Games. Full details, art and store links are on the way."
+            "Sneak, strategize and eliminate. Guide a clever blue ball through puzzle-filled levels packed with shadows and obstacles, and take out the red enemies before they spot you.",
+            "Easy controls make it perfect for quick sessions, while tougher enemies, power-ups and new levels keep you coming back."
         ],
-        // TODO: fill in real description, art, genre, status and store link
-        image: null,
+        image: "images/games/sneakerball-icon.jpg",
         art: "square",
-        color: "#ff6a2b",
-        on: "#0b0f1a",
+        focus: "50% 40%",
+        color: "#ec3b3b",
+        on: "#fffdf8",
         platforms: ["Mobile"],
-        genre: "Casual",
-        status: "Coming Soon",
-        features: [],
-        links: [],
+        genre: "Casual · Arcade · Stealth",
+        status: "Available Now",
+        features: [
+            "Stealth gameplay",
+            "Cunning enemies",
+            "Simple, addictive controls",
+            "Vibrant visuals",
+            "Levels and rewards"
+        ],
+        screenshots: [
+            "images/games/sneakerball-1.jpg",
+            "images/games/sneakerball-2.jpg",
+            "images/games/sneakerball-3.jpg"
+        ],
+        links: [
+            { type: "play", label: "Get it on Google Play", url: "https://play.google.com/store/apps/details?id=com.VEETEEgames.SneakerBall" }
+        ],
         privacy: "privacy/sneakerball.html"
     }
 ];
