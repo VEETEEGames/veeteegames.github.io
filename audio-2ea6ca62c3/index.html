@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<title>Audio Extractor</title>
+<link rel="icon" href="/favicon.ico">
+<style>
+  :root {
+    --bg: #0b0f1a; --surface: #151b2b; --line: #2a3350; --ink: #f5f7fb;
+    --muted: #9aa3b8; --blue: #309eff; --amber: #ffb300; --green: #22c55e; --red: #ff5a5a;
+    font-family: "Instrument Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; background: var(--bg); color: var(--ink);
+         display: flex; justify-content: center; padding: 48px 20px; }
+  main { width: 100%; max-width: 560px; }
+  h1 { font-size: 28px; margin: 0 0 6px; letter-spacing: -0.01em; }
+  p.lead { color: var(--muted); margin: 0 0 28px; line-height: 1.5; }
+  .drop { display: block; border: 2px dashed var(--line); border-radius: 14px; background: var(--surface);
+          padding: 40px 20px; text-align: center; cursor: pointer; transition: border-color .15s, background .15s; }
+  .drop:hover, .drop.over { border-color: var(--blue); background: #18213a; }
+  .drop strong { display: block; font-size: 17px; margin-bottom: 6px; }
+  .drop span { color: var(--muted); font-size: 14px; }
+  .drop input { display: none; }
+  .row { display: flex; gap: 10px; margin-top: 18px; align-items: center; flex-wrap: wrap; }
+  .row label { color: var(--muted); font-size: 14px; }
+  select, button, a.btn { font: inherit; border-radius: 10px; border: 1px solid var(--line);
+          background: var(--surface); color: var(--ink); padding: 10px 14px; }
+  button, a.btn { cursor: pointer; font-weight: 600; text-decoration: none; display: inline-block; }
+  button.primary, a.btn.primary { background: var(--blue); border-color: var(--blue); color: #04101f; }
+  button:disabled { opacity: .45; cursor: not-allowed; }
+  .file { margin-top: 18px; font-size: 14px; color: var(--muted); word-break: break-all; }
+  .file b { color: var(--ink); font-weight: 600; }
+  .bar { height: 8px; background: var(--surface); border-radius: 99px; overflow: hidden; margin-top: 20px; display: none; }
+  .bar > i { display: block; height: 100%; width: 0; background: var(--blue); transition: width .2s; }
+  #status { margin-top: 12px; font-size: 14px; color: var(--muted); min-height: 20px; }
+  #status.err { color: var(--red); }
+  #done { display: none; margin-top: 22px; padding: 18px; border-radius: 14px; background: var(--surface);
+          border: 1px solid var(--green); }
+  #done p { margin: 0 0 14px; }
+  #done audio { width: 100%; margin-bottom: 14px; }
+  .hint { margin-top: 28px; color: var(--muted); font-size: 13px; line-height: 1.5; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Audio Extractor</h1>
+  <p class="lead">Drop in a video and get its audio track back as a file, ready to upload to Adobe Podcast Enhance Speech. Everything runs in your browser; the video is never uploaded anywhere.</p>
+
+  <label class="drop" id="drop">
+    <input type="file" id="file" accept="video/*,.mkv,.mov,.mp4,.webm,.avi,.m4v">
+    <strong>Choose a video or drop it here</strong>
+    <span>MP4, MOV, MKV, WebM, AVI…</span>
+  </label>
+  <div class="file" id="fileInfo"></div>
+
+  <div class="row">
+    <label for="format">Format</label>
+    <select id="format">
+      <option value="wav">WAV (lossless, best quality)</option>
+      <option value="mp3">MP3 320 kbps (much smaller)</option>
+    </select>
+    <button class="primary" id="go" disabled>Extract audio</button>
+  </div>
+
+  <div class="bar" id="bar"><i id="barFill"></i></div>
+  <div id="status"></div>
+
+  <div id="done">
+    <p>Done. Your audio is ready.</p>
+    <audio id="preview" controls></audio>
+    <div class="row" style="margin-top:0">
+      <a class="btn primary" id="download">Download audio</a>
+      <a class="btn" href="https://podcast.adobe.com/enhance" target="_blank" rel="noopener noreferrer">Open Adobe Podcast ↗</a>
+    </div>
+  </div>
+
+  <p class="hint">First use downloads the audio engine (about 30 MB); after that it is cached by your browser. For long videos, MP3 keeps the file small enough for Adobe's upload limit.</p>
+</main>
+
+<script type="module">
+import { FFmpeg } from "./vendor/ffmpeg/index.js";
+import { toBlobURL } from "./vendor/util/index.js";
+
+const CORE = "https://cdn.jsdelivr.net/npm/@ffmpeg/core@0.12.10/dist/esm";
+const $ = (id) => document.getElementById(id);
+const fileInput = $("file"), drop = $("drop"), go = $("go"), statusEl = $("status");
+let file = null, ffmpeg = null, lastUrl = null, busy = false;
+
+function setStatus(msg, isErr = false) { statusEl.textContent = msg; statusEl.className = isErr ? "err" : ""; }
+function setProgress(p) { $("bar").style.display = "block"; $("barFill").style.width = Math.round(p * 100) + "%"; }
+function fmtSize(b) { return b > 1e9 ? (b / 1e9).toFixed(2) + " GB" : (b / 1e6).toFixed(1) + " MB"; }
+
+function pick(f) {
+  if (!f || busy) return;
+  file = f;
+  $("fileInfo").innerHTML = `<b></b> · ${fmtSize(f.size)}`;
+  $("fileInfo").querySelector("b").textContent = f.name;
+  $("done").style.display = "none";
+  go.disabled = false;
+  setStatus("");
+}
+fileInput.addEventListener("change", () => pick(fileInput.files[0]));
+["dragenter", "dragover"].forEach((e) => drop.addEventListener(e, (ev) => { ev.preventDefault(); drop.classList.add("over"); }));
+["dragleave", "drop"].forEach((e) => drop.addEventListener(e, (ev) => { ev.preventDefault(); drop.classList.remove("over"); }));
+drop.addEventListener("drop", (ev) => pick(ev.dataTransfer.files[0]));
+
+async function getFFmpeg() {
+  if (ffmpeg) return ffmpeg;
+  setStatus("Loading the audio engine…");
+  const f = new FFmpeg();
+  await f.load({
+    coreURL: await toBlobURL(`${CORE}/ffmpeg-core.js`, "text/javascript"),
+    wasmURL: await toBlobURL(`${CORE}/ffmpeg-core.wasm`, "application/wasm"),
+  });
+  f.on("progress", ({ progress }) => { if (progress >= 0 && progress <= 1) setProgress(progress); });
+  ffmpeg = f;
+  return f;
+}
+
+go.addEventListener("click", async () => {
+  if (!file || busy) return;
+  busy = true; go.disabled = true; $("done").style.display = "none";
+  setProgress(0);
+  const fmt = $("format").value;
+  const out = "output." + fmt;
+  const inDir = "/input";
+  let mounted = false;
+  try {
+    const f = await getFFmpeg();
+    setStatus("Extracting audio…");
+    // Mount the file instead of copying it, so large videos don't have to fit in memory twice.
+    await f.createDir(inDir).catch(() => {});
+    await f.mount("WORKERFS", { files: [file] }, inDir);
+    mounted = true;
+    const codec = fmt === "wav" ? ["-c:a", "pcm_s16le"] : ["-c:a", "libmp3lame", "-b:a", "320k"];
+    const code = await f.exec(["-i", `${inDir}/${file.name}`, "-vn", "-map", "0:a:0", ...codec, out]);
+    if (code !== 0) throw new Error("This video has no audio track, or its format isn't supported.");
+    const data = await f.readFile(out);
+    await f.deleteFile(out);
+
+    const blob = new Blob([data.buffer], { type: fmt === "wav" ? "audio/wav" : "audio/mpeg" });
+    if (lastUrl) URL.revokeObjectURL(lastUrl);
+    lastUrl = URL.createObjectURL(blob);
+    const name = file.name.replace(/\.[^.]+$/, "") + "." + fmt;
+    $("download").href = lastUrl;
+    $("download").download = name;
+    $("download").textContent = `Download ${name} (${fmtSize(blob.size)})`;
+    $("preview").src = lastUrl;
+    $("done").style.display = "block";
+    setProgress(1);
+    setStatus("");
+  } catch (err) {
+    console.error(err);
+    setStatus(err.message || "Something went wrong.", true);
+  } finally {
+    if (mounted) await ffmpeg.unmount(inDir).catch(() => {});
+    busy = false; go.disabled = false;
+  }
+});
+</script>
+</body>
+</html>
