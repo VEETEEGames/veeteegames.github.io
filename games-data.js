@@ -18,6 +18,10 @@
      image       path from the site root, or null for a typographic cover
      art         "portrait" | "square" | "wide"  (shape of the image)
      focus       CSS object-position used when the image is cropped on cards
+     cardImage   different image for cards (optional), with its own cardFocus
+     clips       short gameplay loops (optional): title + file path without the
+                 extension. Needs <file>.mp4 and a <file>.webp poster, 16:9.
+                 A clip whose title matches a feature replaces it in the list.
      color/on    the game's block color and the text color that sits on it
      players     player count shown in the game's facts, e.g. "1M+" (optional)
      status      "Available Now" | "In Development" | "Coming Soon"
@@ -39,10 +43,12 @@ const GAMES_DATA = [
             "Parkour meets combat in an open world where the whole environment is dynamic and interactable.",
             "Chain movement into combos and combos into fights. When it all goes wrong, enjoy the ragdoll."
         ],
-        image: "images/games/projectjazzgame.png",
+        image: "images/games/projectjazzgame.webp",
+        cardImage: "images/games/projectjazzgame-card.webp",
+        cardFocus: "100% 50%",
         art: "portrait",
         focus: "50% 22%",
-        color: "#1d86f0",
+        color: "#1471dc",
         on: "#fffdf8",
         platforms: ["PC", "Mobile"],
         genre: "Open World Action Adventure",
@@ -54,13 +60,18 @@ const GAMES_DATA = [
             "Satisfying ragdoll",
             "In-depth character customization"
         ],
+        clips: [
+            { title: "Dynamic parkour", file: "images/clips/pjg-parkour" },
+            { title: "Free-flow combat", file: "images/clips/pjg-combat" },
+            { title: "Satisfying ragdoll", file: "images/clips/pjg-ragdoll" }
+        ],
         links: [
             { type: "steam", label: "Wishlist on Steam", url: "https://store.steampowered.com/app/3965270/Project_Jazzgame/" },
             { type: "play", label: "Google Play", url: "https://play.google.com/store/apps/details?id=com.VEETEEGames.JazzGame" },
             { type: "appstore", label: "App Store", url: "https://apps.apple.com/app/project-jazzgame/id6778920182" }
         ],
         trailer: "fk-5LRoLAfk",
-        trailerThumb: "images/news/pjgtrailer.jpg",
+        trailerThumb: "images/news/pjgtrailer.webp",
         privacy: "privacy/projectjazzgame.html",
         pressKit: { file: "downloads/Project_Jazzgame_Press_Kit.zip", size: "39 MB" }
     },
@@ -101,7 +112,7 @@ const GAMES_DATA = [
             "Defend your goal and score on your opponents to knock them out in a fast-paced, four-player arena packed with balls.",
             "Be the last one standing."
         ],
-        image: "images/games/quadball.jpg",
+        image: "images/games/quadball.webp",
         art: "wide",
         focus: "40% 50%",
         color: "#22b24c",
@@ -131,7 +142,7 @@ const GAMES_DATA = [
         image: "images/games/logicjam-icon.jpg",
         art: "square",
         focus: "50% 45%",
-        color: "#7b5cff",
+        color: "#7352f5",
         on: "#fffdf8",
         platforms: ["Mobile"],
         genre: "Puzzle · Educational",
@@ -165,7 +176,7 @@ const GAMES_DATA = [
         image: "images/games/sneakerball-icon.jpg",
         art: "square",
         focus: "50% 40%",
-        color: "#ec3b3b",
+        color: "#d92f2f",
         on: "#fffdf8",
         platforms: ["Mobile"],
         genre: "Casual · Arcade · Stealth",

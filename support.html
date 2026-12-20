@@ -20,7 +20,7 @@
     <script>try{var t=localStorage.getItem("vt-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Sans:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
     <link rel="stylesheet" href="styles.css">
     <script src="games-data.js" defer></script>
     <script src="script.js" defer></script>
@@ -32,7 +32,6 @@
     <main id="main">
         <section class="block block--game dots page-hero on-color" style="--c:#00c2e8;--on:#0b0f1a">
             <div class="wrap">
-                <span class="pill pill--ink">&#9656; We read every message</span>
                 <h1 class="h-mega">Player support</h1>
                 <p class="lead" style="font-weight:600">Found a bug, had a purchase go wrong or just have a question? Tell us what happened and we'll help you out.</p>
             </div>
@@ -42,29 +41,29 @@
             <div class="wrap support-grid">
 
                 <aside class="info-stack" aria-label="Other ways to get help">
-                    <div class="sticker info" data-reveal>
+                    <div class="sticker info">
                         <h3 class="label">Email</h3>
                         <p>Messages go straight to the team at <a href="mailto:support@veeteegames.com">support@veeteegames.com</a></p>
                         <span class="label live">Usually replies within 48 hours</span>
                     </div>
-                    <div class="sticker info" data-reveal style="--d:.05s">
+                    <div class="sticker info">
                         <h3 class="label">Community</h3>
                         <p>For quick help from other players, game chat and direct access to the devs, <a href="https://discord.gg/vRTEazs3x5" target="_blank" rel="noopener">join our Discord</a>.</p>
                     </div>
-                    <div class="sticker info" data-reveal style="--d:.1s">
+                    <div class="sticker info">
                         <h3 class="label">Before you write</h3>
                         <p>Tell us your device, the game version and what you were doing when it happened. Screenshots or clips help us fix bugs much faster.</p>
                     </div>
-                    <div class="sticker info" data-reveal style="--d:.15s">
+                    <div class="sticker info">
                         <h3 class="label">Press &amp; business</h3>
                         <p>Media, creator or partnership enquiries? Head to the <a href="press.html">press kit</a> instead.</p>
                     </div>
                 </aside>
 
-                <div class="sticker form-card" data-reveal>
+                <div class="sticker form-card">
                     <div id="formWrap">
                         <h2 class="h-md">Send us a message</h2>
-                        <p class="muted">Fields marked <b style="color:#e8590c">*</b> are required. This opens your email app with everything filled in.</p>
+                        <p class="muted">Fields marked <b style="color:var(--error)">*</b> are required. This opens your email app with everything filled in.</p>
 
                         <form id="supportForm" novalidate>
                             <div class="form-grid">

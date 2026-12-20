@@ -20,7 +20,7 @@
     <script>try{var t=localStorage.getItem("vt-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Sans:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
     <link rel="stylesheet" href="styles.css">
     <script src="games-data.js" defer></script>
     <script src="script.js" defer></script>
@@ -32,7 +32,6 @@
     <main id="main">
         <section class="block block--amber dots page-hero">
             <div class="wrap">
-                <span class="pill pill--ink">&#9656; Press &amp; creators</span>
                 <h1 class="h-mega">Press kit</h1>
                 <p class="lead" style="font-weight:600">Writing about us, streaming one of our games or putting together a feature? Grab everything you need here.</p>
             </div>
@@ -40,18 +39,17 @@
 
         <section class="block block--paper on-paper">
             <div class="wrap">
-                <div class="section-head" data-reveal>
+                <div class="section-head">
                     <div>
-                        <span class="label muted">Downloads</span>
-                        <h2 class="h-lg" style="margin-top:12px">Media packages</h2>
+                        <h2 class="h-lg">Media packages</h2>
                     </div>
                 </div>
                 <div class="kit-grid">
-                    <article class="sticker kit" data-reveal>
+                    <article class="sticker kit">
                         <div class="kit-art kit-art--logo"><img src="images/vtg.jpg" alt="VEETEE Games logo" width="512" height="512" loading="lazy"></div>
                         <div class="kit-body">
-                            <span class="label muted">Studio &middot; ZIP &middot; 102 KB</span>
                             <h3>VEETEE Games</h3>
+                            <span class="label muted">Studio &middot; ZIP &middot; 102 KB</span>
                             <p class="muted">Studio logos, badges and banners in high resolution.</p>
                             <ul>
                                 <li class="tag">Logos</li>
@@ -62,11 +60,11 @@
                             <a class="btn btn--amber" href="downloads/VEETEE_Press_Kit.zip" download><span data-icon="download"></span>Download studio kit</a>
                         </div>
                     </article>
-                    <article class="sticker kit" data-reveal style="--d:.08s">
-                        <div class="kit-art"><img src="images/news/pjgtrailer.jpg" alt="Project Jazzgame trailer key art" loading="lazy"></div>
+                    <article class="sticker kit">
+                        <div class="kit-art"><img src="images/news/pjgtrailer.webp" alt="Project Jazzgame trailer key art" loading="lazy"></div>
                         <div class="kit-body">
-                            <span class="label muted">Game &middot; ZIP &middot; 39 MB</span>
                             <h3>Project Jazzgame</h3>
+                            <span class="label muted">Game &middot; ZIP &middot; 39 MB</span>
                             <p class="muted">Key art, logos, store capsules, silhouettes and gameplay clips for Project Jazzgame.</p>
                             <ul>
                                 <li class="tag">Key art</li>
@@ -83,8 +81,7 @@
 
         <section class="block block--paper2 on-paper">
             <div class="wrap about-grid">
-                <div class="about-text" data-reveal>
-                    <span class="label muted">Fact sheet</span>
+                <div class="about-text">
                     <h2 class="h-lg">About the studio</h2>
                     <p>VEETEE Games is an independent game studio making mobile and PC games, from endless arcade games like Blob Dash and four-player chaos in Quad Ball to our biggest project yet, the open-world parkour action game Project Jazzgame.</p>
                     <p>For interviews, review keys, partnerships or anything else, email us and mention your outlet or channel.</p>
@@ -92,7 +89,7 @@
                         <a class="btn btn--ink" href="mailto:support@veeteegames.com?subject=Press%20enquiry"><span data-icon="mail"></span>Email the studio</a>
                     </div>
                 </div>
-                <aside class="sticker facts" data-reveal style="--d:.08s" aria-label="Studio facts">
+                <aside class="sticker facts" aria-label="Studio facts">
                     <dl>
                         <div class="row"><dt class="label">Studio</dt><dd>VEETEE Games</dd></div>
                         <div class="row"><dt class="label">Website</dt><dd><a href="https://www.veeteegames.com/">veeteegames.com</a></dd></div>

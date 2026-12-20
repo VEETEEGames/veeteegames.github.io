@@ -16,7 +16,7 @@ const NEWS_DATA = [
         category: "Trailer",
         featured: true,
         excerpt: "The first reveal trailer for Project Jazzgame, our most ambitious game yet, just dropped on YouTube. Parkour, combat and a whole lot of ragdoll.",
-        image: "images/news/pjgtrailer.jpg",
+        image: "images/news/pjgtrailer.webp",
         link: "https://youtu.be/fk-5LRoLAfk",
         game: "project-jazzgame"
     }

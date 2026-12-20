@@ -62,6 +62,7 @@
         mail: svg('<g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="m3.5 6.5 8.5 7 8.5-7"/></g>'),
         help: svg('<g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9.5"/><path d="M9.3 9.2a2.8 2.8 0 1 1 3.7 2.6c-.6.3-1 .8-1 1.5v.7"/><circle cx="12" cy="17.2" r=".4" fill="currentColor"/></g>'),
         press: svg('<g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M4 4.5h12.5v15H6a2 2 0 0 1-2-2v-13Z"/><path d="M16.5 8.5H20v9a2 2 0 0 1-2 2h-1.5M7.5 8.5h5.5M7.5 12h5.5M7.5 15.5h3.5"/></g>'),
+        pause: svg('<path fill="currentColor" d="M7 4.5h3.4v15H7zM13.6 4.5H17v15h-3.4z"/>'),
         check: svg('<path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="m5 12.5 4.5 4.5L19 7.5"/>'),
         shield: svg('<path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" d="M12 2.8 4 6v5.6c0 4.8 3.3 8.4 8 9.6 4.7-1.2 8-4.8 8-9.6V6l-8-3.2Z"/>')
     };
@@ -114,7 +115,7 @@
         <div class="wrap nav">
             <a class="brand" href="${href("index.html")}" aria-label="VEETEE Games home">
                 <img src="${href("images/brand/mark.png")}" alt="" width="38" height="38">
-                <span class="brand-word">VEETEE<small>GAMES</small></span>
+                <span class="brand-word">VEETEE <small>Games</small></span>
             </a>
             <nav aria-label="Main">
                 <ul class="nav-links">
@@ -129,8 +130,8 @@
         </div>
         <div class="mobile-menu" id="mobileMenu">
             <ul>
-                <li><a class="big" href="${href("index.html")}"${cur("home")}>Home <small>00</small></a></li>
-                ${NAV.map((n, i) => `<li><a class="big" href="${href(n.url)}"${cur(n.key)}>${n.label} <small>0${i + 1}</small></a></li>`).join("")}
+                <li><a class="big" href="${href("index.html")}"${cur("home")}>Home</a></li>
+                ${NAV.map((n) => `<li><a class="big" href="${href(n.url)}"${cur(n.key)}>${n.label}</a></li>`).join("")}
             </ul>
             ${steamLink ? `<a class="btn btn--amber" href="${steamLink.url}" target="_blank" rel="noopener">${I.steam}Wishlist ${esc(featured.title)}</a>` : ""}
             ${socialsHTML()}
@@ -225,8 +226,10 @@
     /* ---------- game cards ---------- */
 
     function artHTML(g, eager = false) {
-        if (g.image) {
-            return `<img src="${href(g.image)}" alt="${esc(g.title)} artwork" ${eager ? "" : 'loading="lazy"'} style="--focus-pos:${esc(g.focus || "center")}">`;
+        const src = (!eager && g.cardImage) || g.image;
+        const focus = (!eager && g.cardFocus) || g.focus || "center";
+        if (src) {
+            return `<img src="${href(src)}" alt="${esc(g.title)} artwork" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} style="--focus-pos:${esc(focus)}">`;
         }
         return `<div class="cover-ph"><div><b>${esc(g.title)}</b><small>Art coming soon</small></div></div>`;
     }
@@ -244,8 +247,8 @@
                 <p class="gcard-genre">${esc(g.genre)}</p>
                 ${big ? `<p class="gcard-desc">${esc(g.tagline)}</p>` : ""}
                 <div class="gcard-foot">
-                    <span class="tag">${esc((g.platforms || []).join(" · "))}</span>
-                    <span class="gcard-go">View&nbsp;&rarr;</span>
+                    <span>${esc((g.platforms || []).join(" and "))}</span>
+                    ${I.right}
                 </div>
             </div>
         </a>`;
@@ -257,7 +260,6 @@
             const skip = el.dataset.exclude;
             const list = GAMES.filter((g) => g.slug !== skip);
             el.innerHTML = list.map((g) => cardHTML(g, mode === "grid")).join("");
-            if (el.classList.contains("rail")) wireRail(el);
         });
 
         // filter chips on games.html
@@ -273,32 +275,15 @@
         }));
     }
 
-    function wireRail(rail) {
-        const id = rail.id;
-        const prev = id && $(`[data-rail-prev="${id}"]`);
-        const next = id && $(`[data-rail-next="${id}"]`);
-        if (!prev || !next) return;
-        const step = () => (rail.firstElementChild ? rail.firstElementChild.getBoundingClientRect().width + 22 : 300);
-        const update = () => {
-            prev.disabled = rail.scrollLeft < 4;
-            next.disabled = rail.scrollLeft + rail.clientWidth >= rail.scrollWidth - 4;
-        };
-        prev.addEventListener("click", () => rail.scrollBy({ left: -step(), behavior: "smooth" }));
-        next.addEventListener("click", () => rail.scrollBy({ left: step(), behavior: "smooth" }));
-        rail.addEventListener("scroll", update, { passive: true });
-        window.addEventListener("resize", update);
-        update();
-    }
-
     /* ---------- store buttons ---------- */
 
-    function storeButtons(g, opts = {}) {
+    function storeButtons(g) {
         const links = g.links || [];
         const out = links.map((l, i) => {
             const cls = i === 0 ? "btn btn--amber" : "btn btn--white";
             return `<a class="${cls}" href="${esc(l.url)}"${blank(l.url)}>${storeIcon[l.type] || I.right}${esc(l.label)}</a>`;
         });
-        if (g.trailer && opts.trailer !== false) {
+        if (g.trailer) {
             out.push(`<a class="btn btn--white" href="https://youtu.be/${esc(g.trailer)}" data-trailer="${esc(g.trailer)}" data-title="${esc(g.title)} trailer"${blank("https://")}>${I.video}Watch trailer</a>`);
         }
         return out.join("");
@@ -353,34 +338,36 @@
 
         <section class="block block--paper on-paper">
             <div class="wrap about-grid">
-                <div class="about-text" data-reveal>
-                    <span class="label muted">About the game</span>
+                <div class="about-text">
                     <h2 class="h-lg">What is ${esc(g.title)}?</h2>
                     ${desc.map((p) => `<p>${esc(p)}</p>`).join("")}
-                    ${(g.links || []).length ? `<div class="store-row" style="padding-top:10px">${storeButtons(g, { trailer: false })}</div>` : ""}
                 </div>
-                <aside class="sticker facts" data-reveal style="--d:.08s" aria-label="Game facts">
+                <aside class="sticker facts" aria-label="Game facts">
                     <dl>${facts.map(([k, v]) => `<div class="row"><dt class="label">${k}</dt><dd>${v}</dd></div>`).join("")}</dl>
                 </aside>
             </div>
         </section>
 
-        ${(g.features || []).length ? `
-        <section class="block block--paper2 on-paper block--tight">
+        ${(g.clips || []).length ? `
+        <section class="block block--ink gameplay">
             <div class="wrap">
-                <div class="section-head" data-reveal><div><span class="label muted">Features</span><h2 class="h-lg" style="margin-top:12px">What's inside</h2></div></div>
-                <ul class="feat-grid" style="--c:${g.color}">
-                    ${g.features.map((f, i) => `<li class="sticker" data-reveal style="--d:${(i * 0.05).toFixed(2)}s">${esc(f)}</li>`).join("")}
-                </ul>
+                <div class="section-head"><div><h2 class="h-xl">See it move</h2><p>Straight from the game. Pick a clip.</p></div></div>
+                ${clipsHTML(g)}
+            </div>
+        </section>` : (g.features || []).length ? `
+        <section class="block block--game dots on-color" style="--c:${g.color};--on:${g.on}">
+            <div class="wrap inside">
+                <h2 class="h-xl">What's inside</h2>
+                <ul role="list">${g.features.map((f) => `<li>${esc(f)}</li>`).join("")}</ul>
             </div>
         </section>` : ""}
 
         ${(g.screenshots || []).length ? `
         <section class="block block--paper on-paper block--tight">
             <div class="wrap">
-                <div class="section-head" data-reveal><div><span class="label muted">Screenshots</span><h2 class="h-lg" style="margin-top:12px">In the game</h2></div></div>
+                <div class="section-head"><div><h2 class="h-lg">In the game</h2></div></div>
                 <ul class="shots" role="list">
-                    ${g.screenshots.map((s, i) => `<li data-reveal style="--d:${(i * 0.06).toFixed(2)}s"><a href="${href(s)}" target="_blank" rel="noopener"><img src="${href(s)}" alt="${esc(g.title)} screenshot ${i + 1}" loading="lazy"></a></li>`).join("")}
+                    ${g.screenshots.map((s, i) => `<li><a href="${href(s)}" target="_blank" rel="noopener"><img src="${href(s)}" alt="${esc(g.title)} screenshot ${i + 1}" loading="lazy"></a></li>`).join("")}
                 </ul>
             </div>
         </section>` : ""}
@@ -388,21 +375,17 @@
         ${g.trailer ? `
         <section class="block block--ink">
             <div class="wrap">
-                <div class="section-head" data-reveal><div><span class="label muted">Trailer</span><h2 class="h-xl" style="margin-top:12px">See it move</h2></div></div>
-                <div data-reveal>${ytHTML(g.trailer, `${g.title} trailer`, thumb)}</div>
+                <div class="section-head"><div><h2 class="h-xl">Watch the trailer</h2></div></div>
+                <div>${ytHTML(g.trailer, `${g.title} trailer`, thumb)}</div>
             </div>
         </section>` : ""}
 
         <section class="block block--paper on-paper">
             <div class="wrap">
-                <div class="section-head" data-reveal>
-                    <div><span class="label muted">Keep playing</span><h2 class="h-lg" style="margin-top:12px">More from VEETEE</h2></div>
-                    <div class="rail-nav">
-                        <button class="rail-btn" type="button" data-rail-prev="moreRail" aria-label="Previous games">${I.left}</button>
-                        <button class="rail-btn" type="button" data-rail-next="moreRail" aria-label="More games">${I.right}</button>
-                    </div>
+                <div class="section-head">
+                    <div><h2 class="h-lg">More from VEETEE</h2></div>
                 </div>
-                <div class="rail" id="moreRail" data-games="rail" data-exclude="${esc(g.slug)}"></div>
+                <div class="more-games" data-games="more" data-exclude="${esc(g.slug)}"></div>
             </div>
         </section>`;
     }
@@ -413,7 +396,6 @@
         return `<div class="yt" data-yt="${esc(id)}" data-title="${esc(title)}">
             <img src="${thumb}" alt="" loading="lazy">
             <button class="yt-play" type="button" aria-label="Play ${esc(title)}"><i>${I.video}</i></button>
-            <span class="yt-cap">&#9654; ${esc(title)}</span>
         </div>`;
     }
 
@@ -462,7 +444,7 @@
 
     function newsCardHTML(n, feature = false) {
         return `
-        <a class="ncard${feature ? " ncard--feature" : ""}" href="${href(n.link)}"${blank(n.link)} data-reveal>
+        <a class="ncard${feature ? " ncard--feature" : ""}" href="${href(n.link)}"${blank(n.link)}>
             <div class="ncard-art">
                 ${n.image ? `<img src="${href(n.image)}" alt="" loading="lazy">` : ""}
                 <span class="tag">${esc(n.category || "News")}</span>
@@ -471,7 +453,7 @@
                 <span class="label ncard-meta">${fmtDate(n.date)}</span>
                 <h3 class="ncard-title">${esc(n.title)}</h3>
                 ${n.excerpt ? `<p class="ncard-text">${esc(n.excerpt)}</p>` : ""}
-                <span class="arrow-link" style="margin-top:6px">${feature ? "Watch now" : "Read more"} <span>&rarr;</span></span>
+                <span class="arrow-link" style="margin-top:6px">${feature ? "Watch now" : "Read more"} ${I.right}</span>
             </div>
         </a>`;
     }
@@ -493,7 +475,7 @@
         const fallback = `
             <a class="ncard" href="${S.youtube}" target="_blank" rel="noopener">
                 <div class="ncard-art" style="display:grid;place-items:center;color:#fff">${I.youtube.replace("<svg", '<svg style="width:72px;height:72px"')}</div>
-                <div class="ncard-body"><span class="label ncard-meta">YouTube</span><h3 class="ncard-title">Watch every devlog on our channel</h3><span class="arrow-link">Open YouTube <span>&rarr;</span></span></div>
+                <div class="ncard-body"><span class="label ncard-meta">YouTube</span><h3 class="ncard-title">Watch every devlog on our channel</h3><span class="arrow-link">Open YouTube ${I.right}</span></div>
             </a>`;
         grids.forEach((g) => { g.innerHTML = Array.from({ length: parseInt(g.dataset.devlogs, 10) || 3 }, () => `<div class="ncard"><div class="ncard-art skeleton"></div><div class="ncard-body"><div class="skeleton" style="height:14px;width:40%;border-radius:6px"></div><div class="skeleton" style="height:18px;border-radius:6px"></div></div></div>`).join(""); });
 
@@ -510,12 +492,11 @@
                     const link = /^https:\/\/(www\.)?youtube\.com\//.test(v.link) ? v.link : S.youtube;
                     const thumb = /^https:\/\//.test(v.thumbnail || "") ? v.thumbnail : "";
                     return `
-                    <a class="ncard" href="${esc(link)}" target="_blank" rel="noopener" data-reveal>
+                    <a class="ncard" href="${esc(link)}" target="_blank" rel="noopener">
                         <div class="ncard-art">${thumb ? `<img src="${esc(thumb)}" alt="" loading="lazy">` : ""}<span class="tag">Video</span></div>
                         <div class="ncard-body"><span class="label ncard-meta">${fmtDate(v.pubDate)}</span><h3 class="ncard-title">${esc(v.title)}</h3></div>
                     </a>`;
                 }).join("");
-                reveal(g);
             });
         } catch (err) {
             grids.forEach((g) => { g.innerHTML = fallback; });
@@ -576,18 +557,73 @@
         });
     }
 
-    /* ---------- reveal on scroll ---------- */
+    /* ---------- gameplay clips ---------- */
 
-    let io = null;
-    function reveal(root = document) {
-        const els = $$("[data-reveal]:not(.is-in)", root);
-        if (!("IntersectionObserver" in window) || reduceMotion) { els.forEach((el) => el.classList.add("is-in")); return; }
-        if (!io) {
-            io = new IntersectionObserver((entries) => entries.forEach((en) => {
-                if (en.isIntersecting) { en.target.classList.add("is-in"); io.unobserve(en.target); }
-            }), { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
-        }
-        els.forEach((el) => io.observe(el));
+    function clipsHTML(g) {
+        const titles = g.clips.map((c) => c.title);
+        const rest = (g.features || []).filter((f) => !titles.includes(f));
+        return `
+        <div class="clips">
+            <div class="clips-screen">
+                <video muted loop playsinline preload="none" width="1280" height="720" poster="${href(g.clips[0].file)}.webp" src="${href(g.clips[0].file)}.mp4" aria-label="${esc(g.title)} gameplay: ${esc(titles[0])}"></video>
+                <button class="clips-pause" type="button" aria-label="Play clip">${I.video}</button>
+            </div>
+            <div class="clips-list">
+                ${g.clips.map((c, i) => `<button type="button" data-clip="${i}" aria-pressed="${i === 0}">${esc(c.title)}</button>`).join("")}
+                ${rest.length ? `<p>Plus ${esc(rest.map((f) => f.charAt(0).toLowerCase() + f.slice(1)).join(", "))}.</p>` : ""}
+            </div>
+        </div>`;
+    }
+
+    function wireClips() {
+        $$("[data-clips]").forEach((el) => {
+            const g = GAMES.find((x) => x.slug === el.dataset.clips);
+            if (g && g.clips) el.innerHTML = clipsHTML(g);
+        });
+        $$(".clips").forEach((box) => {
+            const g = GAMES.find((x) => x.slug === (box.closest("[data-clips]")?.dataset.clips || body.dataset.game));
+            const video = $("video", box);
+            const toggle = $(".clips-pause", box);
+            const tabs = $$("[data-clip]", box);
+            let wanted = !reduceMotion;   // false once the visitor pauses
+            let visible = false;
+
+            const sync = () => {
+                toggle.innerHTML = video.paused ? I.video : I.pause;
+                toggle.setAttribute("aria-label", video.paused ? "Play clip" : "Pause clip");
+            };
+            const update = () => { if (wanted && visible) video.play().catch(() => {}); else video.pause(); };
+            video.addEventListener("play", sync);
+            video.addEventListener("pause", sync);
+
+            toggle.addEventListener("click", () => { wanted = video.paused; visible = true; update(); });
+            tabs.forEach((tab) => tab.addEventListener("click", () => {
+                const clip = g.clips[tab.dataset.clip];
+                tabs.forEach((t) => t.setAttribute("aria-pressed", String(t === tab)));
+                video.poster = `${href(clip.file)}.webp`;
+                video.src = `${href(clip.file)}.mp4`;
+                video.setAttribute("aria-label", `${g.title} gameplay: ${clip.title}`);
+                wanted = true;            // choosing a clip is asking to see it
+                visible = true;
+                update();
+            }));
+
+            if ("IntersectionObserver" in window) {
+                new IntersectionObserver(([en]) => { visible = en.isIntersecting; update(); }, { threshold: 0.35 }).observe(video);
+            }
+        });
+    }
+
+    /* ---------- hero: the word "Ragdoll." goes limp, letter by letter ---------- */
+
+    function wireTumble() {
+        const REST = [-5, 4, -3, 6, -6, 3, 8, 0];
+        $$("[data-tumble]").forEach((el) => {
+            const word = el.textContent;
+            const heading = el.closest("h1, h2");
+            heading?.setAttribute("aria-label", heading.textContent.trim().replace(/\s+/g, " "));
+            el.innerHTML = `<span class="tumble" aria-hidden="true">${[...word].map((c, i) => `<span><i style="--r:${REST[i % REST.length]}deg;--i:${i}">${esc(c)}</i></span>`).join("")}</span>`;
+        });
     }
 
     /* ---------- boot ---------- */
@@ -606,6 +642,7 @@
     wireMedia();
     wireSupport();
     syncThemeUI();
-    reveal();
+    wireClips();
+    wireTumble();
     renderDevlogs();
 })();
